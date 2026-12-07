@@ -1,0 +1,556 @@
+
+ // ============================================================
+ // Niri configuration
+ // Dark charcoal + Catppuccin blue
+ // ============================================================
+
+
+// ------------------------------------------------------------
+// Input
+// ------------------------------------------------------------
+
+input {
+    keyboard {
+        xkb {
+            layout "se,us"
+            variant "nodeadkeys"
+        }
+    }
+
+    touchpad {
+        tap
+        dwt
+    }
+}
+
+
+// ------------------------------------------------------------
+// Layout
+// ------------------------------------------------------------
+
+layout {
+    gaps 20
+
+    center-focused-column "on-overflow"
+
+    background-color "#1e1e2e"
+
+    // New columns start at half the available width.
+    default-column-width {
+        proportion 0.5
+    }
+
+    // Super + W cycles through these widths.
+    preset-column-widths {
+        proportion 0.2
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 0.8
+        proportion 1.0
+    }
+
+    // Super + Shift + W cycles through these heights.
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    // Disable the separate focus ring.
+    focus-ring {
+        off
+    }
+
+    // Actual window borders.
+    border {
+        width 1
+        active-color "#89b4fa"
+        inactive-color "#45475a"
+    }
+
+    // Window shadows.
+    shadow {
+        on
+        softness 30
+        spread 3
+        offset x=0 y=4
+        color "#0007"
+    }
+}
+
+
+// ------------------------------------------------------------
+// Window appearance
+// ------------------------------------------------------------
+
+// Ask applications to avoid their own title bars.
+prefer-no-csd
+
+// Rounded corners.
+window-rule {
+    geometry-corner-radius 15
+    clip-to-geometry true
+}
+
+
+// ------------------------------------------------------------
+// Screenshot location
+// ------------------------------------------------------------
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+
+// ------------------------------------------------------------
+// Startup applications
+// ------------------------------------------------------------
+
+// Wallpaper.
+spawn-at-startup "swaybg" "-i" "/home/mk/Pictures/wallpapers/walltwo.png" "-m" "fill"
+
+// Noctalia desktop shell.
+spawn-at-startup "noctalia"
+
+
+// Panel and notifications.
+//spawn-at-startup "waybar"
+//spawn-at-startup "mako"
+
+// XWayland compatibility.
+spawn-at-startup "xwayland-satellite"
+
+
+// ------------------------------------------------------------
+// Keybindings
+// Mod = Super / Windows key
+// ------------------------------------------------------------
+
+binds {
+
+    // --------------------------------------------------------
+    // General
+    // --------------------------------------------------------
+
+    Mod+Slash {
+        show-hotkey-overlay;
+    }
+
+    Mod+Escape {
+        quit;
+    }
+
+    Mod+Shift+P {
+        power-off-monitors;
+    }
+
+
+    // --------------------------------------------------------
+    // Applications
+    // --------------------------------------------------------
+
+    Mod+Return {
+        spawn "kitty";
+    }
+
+    Mod+Space {
+        spawn "fuzzel";
+    }
+
+    Mod+E {
+        spawn "dolphin";
+    }
+
+
+    // --------------------------------------------------------
+    // Overview
+    // --------------------------------------------------------
+
+    Mod+Tab {
+        toggle-overview;
+    }
+
+
+    // --------------------------------------------------------
+    // Window management
+    // --------------------------------------------------------
+
+    Mod+Q repeat=false {
+        close-window;
+    }
+
+
+    // --------------------------------------------------------
+    // Focus movement
+    // --------------------------------------------------------
+
+    // Horizontal: between columns.
+    Mod+Left {
+        focus-column-left;
+    }
+
+    Mod+Right {
+        focus-column-right;
+    }
+
+    // Vertical: between windows in a column.
+    Mod+Up {
+        focus-window-up;
+    }
+
+    Mod+Down {
+        focus-window-down;
+    }
+
+
+    // --------------------------------------------------------
+    // Move windows and columns
+    // --------------------------------------------------------
+
+    // Move columns horizontally.
+    Mod+Ctrl+Left {
+        move-column-left;
+    }
+
+    Mod+Ctrl+Right {
+        move-column-right;
+    }
+
+    // Move windows vertically.
+    Mod+Ctrl+Up {
+        move-window-up;
+    }
+
+    Mod+Ctrl+Down {
+        move-window-down;
+    }
+
+
+    // --------------------------------------------------------
+    // Monitor navigation
+    // --------------------------------------------------------
+
+    Mod+Alt+Left {
+        focus-monitor-left;
+    }
+
+    Mod+Alt+Right {
+        focus-monitor-right;
+    }
+
+    Mod+Alt+Up {
+        focus-monitor-up;
+    }
+
+    Mod+Alt+Down {
+        focus-monitor-down;
+    }
+
+
+    // Move columns between monitors.
+    Mod+Shift+Ctrl+Left {
+        move-column-to-monitor-left;
+    }
+
+    Mod+Shift+Ctrl+Right {
+        move-column-to-monitor-right;
+    }
+
+    Mod+Shift+Ctrl+Up {
+        move-column-to-monitor-up;
+    }
+
+    Mod+Shift+Ctrl+Down {
+        move-column-to-monitor-down;
+    }
+
+
+    // --------------------------------------------------------
+    // Workspaces
+    // --------------------------------------------------------
+
+    // Vertical workspace navigation.
+    Mod+Page_Down {
+        focus-workspace-down;
+    }
+
+    Mod+Page_Up {
+        focus-workspace-up;
+    }
+
+    // Switch between current and previous workspace.
+    Mod+Shift+Tab {
+        focus-workspace-previous;
+    }
+
+
+    // Numbered workspaces.
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+
+    // Move columns between workspaces.
+    Mod+Ctrl+Page_Down {
+        move-column-to-workspace-down;
+    }
+
+    Mod+Ctrl+Page_Up {
+        move-column-to-workspace-up;
+    }
+
+    // Move columns to numbered workspaces.
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+
+    // --------------------------------------------------------
+    // Vertical mouse-wheel navigation
+    // --------------------------------------------------------
+
+    // Super + mouse wheel:
+    // Move between workspaces vertically.
+
+    Mod+WheelScrollDown cooldown-ms=150 {
+        focus-workspace-down;
+    }
+
+    Mod+WheelScrollUp cooldown-ms=150 {
+        focus-workspace-up;
+    }
+
+    // Super + Shift + mouse wheel:
+    // Move between windows vertically in the current column.
+
+    Mod+Shift+WheelScrollDown cooldown-ms=100 {
+        focus-window-down;
+    }
+
+    Mod+Shift+WheelScrollUp cooldown-ms=100 {
+        focus-window-up;
+    }
+
+    // Super + Ctrl + mouse wheel:
+    // Move the current column to another workspace.
+
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 {
+        move-column-to-workspace-down;
+    }
+
+    Mod+Ctrl+WheelScrollUp cooldown-ms=150 {
+        move-column-to-workspace-up;
+    }
+
+
+    // --------------------------------------------------------
+    // Column sizing
+    // --------------------------------------------------------
+
+    // Cycle column widths.
+    Mod+W {
+        switch-preset-column-width;
+    }
+
+    // Reverse column width presets.
+    Mod+Ctrl+W {
+        switch-preset-column-width-back;
+    }
+
+    // Manually adjust width.
+    Mod+Minus {
+        set-column-width "-10%";
+    }
+
+    Mod+Equal {
+        set-column-width "+10%";
+    }
+
+    // Maximise column while retaining gaps.
+    Mod+M {
+        maximize-column;
+    }
+
+    // Maximise window to screen edges.
+    Mod+Shift+M {
+        maximize-window-to-edges;
+    }
+
+    // Fullscreen.
+    Mod+F {
+        fullscreen-window;
+    }
+
+    // Centre column.
+    Mod+C {
+        center-column;
+    }
+
+
+    // --------------------------------------------------------
+    // Window height
+    // --------------------------------------------------------
+
+    // Adjust height manually.
+    Mod+Shift+Minus {
+        set-window-height "-10%";
+    }
+
+    Mod+Shift+Equal {
+        set-window-height "+10%";
+    }
+
+    // Cycle through height presets.
+    Mod+Shift+W {
+        switch-preset-window-height;
+    }
+
+    // Reset window height.
+    Mod+Ctrl+Shift+W {
+        reset-window-height;
+    }
+
+
+    // --------------------------------------------------------
+    // Floating and tabbed windows
+    // --------------------------------------------------------
+
+    // Toggle floating.
+    Mod+V {
+        toggle-window-floating;
+    }
+
+    // Toggle tabbed column display.
+    Mod+B {
+        toggle-column-tabbed-display;
+    }
+
+
+    // --------------------------------------------------------
+    // Stack and unstack windows
+    // --------------------------------------------------------
+
+    // Pull a window from the right into the current column.
+    Mod+Comma {
+        consume-window-into-column;
+    }
+
+    // Expel the bottom window into a new column on the right.
+    Mod+Period {
+        expel-window-from-column;
+    }
+
+
+    // --------------------------------------------------------
+    // Lock screen
+    // --------------------------------------------------------
+
+    Mod+L {
+        spawn "swaylock";
+    }
+
+
+    // --------------------------------------------------------
+    // Screenshots
+    // --------------------------------------------------------
+
+    // Screenshot selection.
+    Mod+S {
+        screenshot;
+    }
+
+    // Screenshot entire screen.
+    Mod+Shift+S {
+        screenshot-screen;
+    }
+
+    // Screenshot focused window.
+    Mod+Ctrl+S {
+        screenshot-window;
+    }
+
+
+    // --------------------------------------------------------
+    // Volume controls
+    // --------------------------------------------------------
+
+    XF86AudioRaiseVolume allow-when-locked=true {
+        spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0";
+    }
+
+    XF86AudioLowerVolume allow-when-locked=true {
+        spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-";
+    }
+
+    XF86AudioMute allow-when-locked=true {
+        spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+    }
+
+    XF86AudioMicMute allow-when-locked=true {
+        spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+    }
+
+
+    // --------------------------------------------------------
+    // Media controls
+    // --------------------------------------------------------
+
+    XF86AudioPlay allow-when-locked=true {
+        spawn-sh "playerctl play-pause";
+    }
+
+    XF86AudioPause allow-when-locked=true {
+        spawn-sh "playerctl play-pause";
+    }
+
+    XF86AudioStop allow-when-locked=true {
+        spawn-sh "playerctl stop";
+    }
+
+    XF86AudioNext allow-when-locked=true {
+        spawn-sh "playerctl next";
+    }
+
+    XF86AudioPrev allow-when-locked=true {
+        spawn-sh "playerctl previous";
+    }
+
+
+    // --------------------------------------------------------
+    // Brightness
+    // --------------------------------------------------------
+
+    XF86MonBrightnessUp allow-when-locked=true {
+        spawn "brightnessctl" "--class=backlight" "set" "+10%";
+    }
+
+    XF86MonBrightnessDown allow-when-locked=true {
+        spawn "brightnessctl" "--class=backlight" "set" "10%-";
+    }
+
+
+    // --------------------------------------------------------
+    // Touchpad
+    // --------------------------------------------------------
+
+//    XF86TouchpadToggle repeat=false {
+//        toggle-touchpad;
+//    }
+
+      Mod+Shift+Space { switch-layout "next"; }
+
+
+}
+
